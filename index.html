@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="build-id" content="598a69a2fdc49328">
+<meta name="page-version" content="2">
 <title>cad-app 개발 현황</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
@@ -55,7 +56,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 </head>
 <body>
 <header class="sign band"><div class="wrap">
-  <p class="meta">cad-app 개발 현황 · 2026. 12. 06. 16:57 갱신<span class="ago" data-at="2026-12-06T07:57:04.909Z"></span></p>
+  <p class="meta">cad-app 개발 현황 · 2026. 12. 06. 16:57 갱신<span class="ago" data-at="2026-12-06T07:57:45.022Z"></span></p>
   <h1>도면 뷰어 앱을 만들고 있습니다</h1>
   <div class="big"><span class="pct">46<small>%</small></span><p class="now">지금 단계 <b>Phase 2 · 열기·표시</b><br>완료한 항목 31 / 62</p></div>
   <div class="strip" role="img" aria-label="단계별 진행 막대. 폭은 단계 비중"><span class="seg" style="flex-grow:5" data-s="완료" title="준비 100%"><i style="width:100%"></i></span><span class="seg" style="flex-grow:10" data-s="완료" title="기획 100%"><i style="width:100%"></i></span><span class="seg" style="flex-grow:10" data-s="완료" title="Phase 0 · 실측 100%"><i style="width:100%"></i></span><span class="seg" style="flex-grow:10" data-s="완료" title="Phase 1 · 디자인 100%"><i style="width:100%"></i></span><span class="seg" style="flex-grow:5" data-s="완료" title="구현 계획 100%"><i style="width:100%"></i></span><span class="seg" style="flex-grow:20" data-s="진행 중" title="Phase 2 · 열기·표시 26%"><i style="width:26%"></i></span><span class="seg" style="flex-grow:15" data-s="대기" title="Phase 3 · 필터 0%"><i style="width:0%"></i></span><span class="seg" style="flex-grow:15" data-s="대기" title="Phase 4 · 측정 0%"><i style="width:0%"></i></span><span class="seg" style="flex-grow:10" data-s="진행 중" title="Phase 5 · 안정화·출시 준비 13%"><i style="width:13%"></i></span></div>
@@ -80,7 +81,7 @@ const label=()=>{for(const c of document.querySelectorAll('.stack td:not([data-l
 if(/\.github\.io$/.test(location.hostname)){
 const hm=()=>{const d=new Date(),p=(n)=>String(n).padStart(2,'0');return p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())};
 const note=(s)=>{const m=document.querySelector('.meta');if(!m)return;let n=m.querySelector('.live');if(!n){n=document.createElement('span');n.className='live';m.append(n)}n.textContent=' · 10초마다 자동 확인, 마지막 확인 '+s};
-const tick=async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=new DOMParser().parseFromString(await r.text(),'text/html');const nid=d.querySelector('meta[name=build-id]');const cur=document.querySelector('meta[name=build-id]');if(nid&&cur&&nid.content!==cur.content){const open=[...document.querySelectorAll('details')].map((x)=>x.open);for(const tag of ['header','main','footer']){const a=document.querySelector(tag),b=d.querySelector(tag);if(a&&b)a.innerHTML=b.innerHTML}document.querySelectorAll('details').forEach((x,i)=>{if(i<open.length)x.open=open[i]});cur.content=nid.content;label();clock()}}note(hm())}catch(e){note(hm()+' (연결 안 됨)')}};
+const tick=async()=>{try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=new DOMParser().parseFromString(await r.text(),'text/html');const pv=d.querySelector('meta[name=page-version]'),mv=document.querySelector('meta[name=page-version]');if(pv&&(!mv||pv.content!==mv.content)){location.reload();return}const nid=d.querySelector('meta[name=build-id]');const cur=document.querySelector('meta[name=build-id]');if(nid&&cur&&nid.content!==cur.content){const open=[...document.querySelectorAll('details')].map((x)=>x.open);for(const tag of ['header','main','footer']){const a=document.querySelector(tag),b=d.querySelector(tag);if(a&&b)a.innerHTML=b.innerHTML}document.querySelectorAll('details').forEach((x,i)=>{if(i<open.length)x.open=open[i]});cur.content=nid.content;label();clock()}}note(hm())}catch(e){note(hm()+' (연결 안 됨)')}};
 note(hm());setInterval(tick,10000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});}
 }</script>
 </body>
